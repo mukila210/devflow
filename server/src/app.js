@@ -17,6 +17,7 @@ app.get('/api/health', (req, res) => {
 
 // 1) real routes go here
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/projects', require('./routes/projectRoutes'));
 
 // 2) then the 404 catch-all
 app.use((req, res) => {
