@@ -22,3 +22,32 @@ input, select, textarea { padding: 9px 10px; border: 1px solid #cbd5e1; border-r
 .auth-wrap { display: flex; justify-content: center; padding-top: 80px; }
 .auth-card { width: 360px; display: flex; flex-direction: column; gap: 12px; }
 .center { text-align: center; margin-top: 40px; }
+
+
+
+
+
+.stack { display: flex; flex-direction: column; gap: 10px; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; margin: 8px 0 16px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 16px; }
+.stat { background: #fff; border-radius: 8px; padding: 10px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+.stat-num { font-size: 24px; font-weight: 700; }
+.filters input { min-width: 180px; }
+.board { display: grid; grid-template-columns: repeat(4, minmax(200px, 1fr)); gap: 12px; align-items: start; overflow-x: auto; }
+.column { background: #e5e7eb; border-radius: 8px; padding: 10px; min-height: 120px; }
+.column h4 { margin: 0 0 8px; }
+.small { font-size: 13px; }
+.issue-card { background: #fff; border-radius: 6px; padding: 10px; margin-bottom: 8px; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.issue-card:hover { box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.issue-top, .issue-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+.issue-title { margin: 6px 0; font-weight: 600; }
+.pill { padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.pill.high { background: #fee2e2; color: #991b1b; }
+.pill.medium { background: #fef3c7; color: #92400e; }
+.pill.low { background: #dcfce7; color: #166534; }
+.overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; justify-content: center; align-items: flex-start; padding: 40px 12px; overflow-y: auto; z-index: 10; }
+.modal { background: #fff; border-radius: 10px; padding: 20px; width: 100%; max-width: 620px; }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.comment { background: #f1f5f9; border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; }
+.btn.danger { background: #dc2626; }
+textarea { width: 100%; }

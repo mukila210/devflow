@@ -23,7 +23,7 @@ const findIssue = async (req) => {
 exports.createIssue = asyncHandler(async (req, res) => {
   const { title, description, type, priority, assignee } = req.body;
   assertMember(req.project, assignee);
-  const p = await Project.findByIdAndUpdate(req.project._id, { $inc: { issueCounter: 1 } }, { new: true });
+  const p = await Project.findByIdAndUpdate(req.project._id, { $inc: { issueCounter: 1 } }, { returnDocument: 'after' });
   const issue = await Issue.create({
     project: req.project._id,
     number: p.issueCounter,
