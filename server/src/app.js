@@ -15,9 +15,15 @@ app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'DevFlow API is running' });
 });
 
+// 1) real routes go here
+app.use('/api/auth', require('./routes/authRoutes'));
+
+// 2) then the 404 catch-all
 app.use((req, res) => {
   res.status(404).json({ success: false, message: `Route not found: ${req.originalUrl}` });
 });
+
+// 3) error handler last
 app.use(errorHandler);
 
 module.exports = app;
