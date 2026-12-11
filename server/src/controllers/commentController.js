@@ -1,13 +1,6 @@
-const Issue = require('../models/Issue');
 const Comment = require('../models/Comment');
-const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
-
-const findIssue = async (req) => {
-  const issue = await Issue.findOne({ _id: req.params.issueId, project: req.project._id });
-  if (!issue) throw new AppError('Issue not found', 404);
-  return issue;
-};
+const findIssue = require('../utils/findIssue');
 
 exports.listComments = asyncHandler(async (req, res) => {
   const issue = await findIssue(req);

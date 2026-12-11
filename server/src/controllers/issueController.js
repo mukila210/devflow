@@ -3,6 +3,7 @@ const Project = require('../models/Project');
 const Comment = require('../models/Comment');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
+const findIssue = require('../utils/findIssue');
 const { TRANSITIONS } = require('../utils/constants');
 
 const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -12,12 +13,6 @@ const assertMember = (project, userId) => {
   if (userId && !project.members.some((m) => m.equals(userId))) {
     throw new AppError('Assignee must be a project member', 400);
   }
-};
-
-const findIssue = async (req) => {
-  const issue = await Issue.findOne({ _id: req.params.issueId, project: req.project._id });
-  if (!issue) throw new AppError('Issue not found', 404);
-  return issue;
 };
 
 exports.createIssue = asyncHandler(async (req, res) => {
