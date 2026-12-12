@@ -9,7 +9,7 @@ const Comment = require('../src/models/Comment');
 const api = request(app);
 const auth = (u) => ({ Authorization: `Bearer ${u.token}` });
 
-let owner, member, outsider, projectId, issueId;
+let owner, member, outsider, projectId, issueId, secondIssueId;
 
 const register = async (name) => {
   const res = await api
@@ -140,6 +140,7 @@ describe('Issues, workflow, comments and stats', () => {
     issueId = first.body.issue._id;
 
     const second = await api.post(base()).set(auth(owner)).send({ title: 'Add dashboard' });
+    secondIssueId = second.body.issue._id;
     expect(second.body.issue.number).toBe(2);
   });
 
@@ -203,6 +204,13 @@ describe('Issues, workflow, comments and stats', () => {
   test('outsiders cannot reach issues (404)', async () => {
     const res = await api.get(base()).set(auth(outsider));
     expect(res.status).toBe(404);
+  });
+
+  test('a member who is neither reporter nor owner cannot delete an issue (403)', async () => {
+    const res = await api.delete(`${base()}/${secondIssueId}`).set(auth(member));
+    expect(res.status).toBe(403);
+    const still = await api.get(`${base()}/${secondIssueId}`).set(auth(owner));
+    expect(still.status).toBe(200);
   });
 
   test('project owner can delete an issue, and it is gone', async () => {
